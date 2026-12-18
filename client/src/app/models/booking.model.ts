@@ -1,0 +1,44 @@
+import { Guest } from './guest.model';
+import { Room } from './room.model';
+
+export interface Booking {
+  payment_group?: string;
+  upi_submitted?: number;
+  discount?: {reason: string; documents: string[]};
+  has_discount_request?: number;
+  id?: number;
+  booking_id?: string;
+  guest_id: number;
+  room_id: number;
+  check_in_date: string;
+  check_out_date: string;
+  actual_check_in?: string;
+  actual_check_out?: string;
+  num_guests: number;
+  total_amount: number;
+  advance_paid?: number;
+  status: 'confirmed' | 'checked_in' | 'checked_out' | 'cancelled';
+  source?: 'online' | 'walk_in' | 'front_desk';
+  purpose_of_visit?: string;
+  id_proof_type?: string;
+  notes?: string;
+  check_in_now?: boolean;
+  admin_confirmed?: number | boolean;
+  admin_confirmed_at?: string;
+  admin_confirmed_by?: string;
+  admin_seen?: number | boolean;
+  cancelled_at?: string;
+  cancelled_by?: string;
+  cancellation_reason?: string;
+  cancellation_fee?: number;
+  refund_amount?: number;
+  refund_percent?: number;
+  created_at?: string;
+  updated_at?: string;
+  guest?: Guest;
+  room?: Room;
+  guest_name?: string;
+  guest_phone?: string;
+  room_number?: string;
+  room_type?: string;
+}

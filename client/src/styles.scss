@@ -1,0 +1,413 @@
+/* Modern Theme for Lodge Manager */
+
+:root {
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --primary: #4361ee;
+  --primary-hover: #3a56d4;
+  --primary-subtle: #eef2ff;
+  --secondary: #64748b;
+  --success: #10b981;
+  --success-subtle: #ecfdf5;
+  --danger: #ef4444;
+  --danger-subtle: #fef2f2;
+  --warning: #f59e0b;
+  --warning-subtle: #fffbeb;
+  --info: #06b6d4;
+  --info-subtle: #ecfeff;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --border-color: #e2e8f0;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: #f1f5f9;
+  color: #1e293b;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom modern typography & cards */
+.card {
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #ffffff;
+}
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Stat card hover lift */
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-hover) !important;
+}
+
+/* Buttons */
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.5rem 1.1rem;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 2px 4px rgba(67, 97, 238, 0.25);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: 0 4px 8px rgba(67, 97, 238, 0.35);
+}
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* Badges */
+.badge {
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.3px;
+  padding: 0.35em 0.75em;
+  border-radius: 6px;
+}
+.badge-soft-success {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+.badge-soft-danger {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+.badge-soft-warning {
+  background-color: #fef3c7;
+  color: #212529 !important;
+  font-weight: 600;
+}
+
+/* High-contrast yellow card for maintenance */
+.room-maintenance-card {
+  background-color: #fffbeb !important;
+  border: 1.5px solid #f59e0b !important;
+  color: #212529 !important;
+}
+.room-maintenance-card * {
+  color: #212529 !important;
+}
+.badge-soft-primary {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+.badge-soft-secondary {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* Tables */
+.table {
+  color: #334155;
+  margin-bottom: 0;
+}
+.table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 1.25rem;
+  background-color: #f8fafc;
+}
+.table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  font-size: 0.875rem;
+}
+.table-hover tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Room rack visual cards */
+.room-card {
+  border-radius: 12px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.room-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Modals */
+.modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #ffffff;
+}
+.modal-body {
+  padding: 1.5rem;
+}
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #f1f5f9;
+  background-color: #f8fafc;
+}
+
+/* Form controls */
+.form-label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.35rem;
+}
+.form-control, .form-select {
+  border-radius: 8px;
+  border-color: #cbd5e1;
+  font-size: 0.875rem;
+  padding: 0.55rem 0.85rem;
+  transition: all 0.15s ease-in-out;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Avatar badge */
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Toast animations */
+.alert {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark header pill buttons without white-on-white hover washout */
+.nav-user-pill {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.nav-user-pill:hover,
+.nav-user-pill:focus,
+.nav-user-pill:active {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  color: #ffffff !important;
+}
+.nav-icon-pill {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.nav-icon-pill:hover,
+.nav-icon-pill:focus {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #ffffff !important;
+}
+
+/* Clean A4 E-Ticket & Invoice Print Layout */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  app-toast,
+  app-sidebar,
+  .top-header,
+  .brand-header,
+  .modal-backdrop,
+  .modal-header,
+  .modal-footer,
+  .d-print-none {
+    display: none !important;
+  }
+
+  body:has(.e-ticket-modal.show) .lodge-booking-platform > *:not(.e-ticket-modal),
+  body:has(.invoice-print-modal.show) .content-area > *:not(.invoice-print-modal) {
+    display: none !important;
+  }
+
+  .public-container,
+  .lodge-booking-platform,
+  .main-content,
+  .content-area {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .modal.show {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 12mm !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+  }
+
+  .modal.show .modal-dialog {
+    position: static !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .modal.show .modal-content {
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  #printableTicket,
+  #printableInvoice,
+  #printableRoomReport,
+  #printableFinanceReport {
+    padding: 18px 22px !important;
+    width: 100% !important;
+    background: #ffffff !important;
+  }
+
+  .invoice-print-modal .modal-body {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .invoice-print-modal table {
+    page-break-inside: auto !important;
+  }
+
+  .invoice-print-modal thead {
+    display: table-header-group !important;
+  }
+
+  .invoice-print-modal tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .alert,
+  .card {
+    box-shadow: none !important;
+  }
+}
+
+/* Keep wide records scrollable within their panels on small screens. */
+.main-content, .content-area, .card-body, .row > * { min-width: 0; }
+.table-responsive { max-width: 100%; overscroll-behavior-x: contain; }
+.toast-container { max-width: 100vw; overflow-wrap: anywhere; }
+@media screen and (max-width: 991.98px) {
+  .top-header { padding: .65rem .75rem !important; }
+  .modal.show { overflow-y: auto; }
+  .modal-dialog { max-width: calc(100% - 1rem); margin-inline: auto; }
+  .modal-body { overflow-x: auto; }
+  .nav-pills, .card-header.d-flex, .content-area .d-flex.justify-content-between { flex-wrap: wrap; }
+  .content-area .table-responsive table { min-width: 38rem; }
+  .brand-header .container-fluid { row-gap: .5rem; }
+  .brand-header .dropdown-menu { max-width: calc(100vw - 2rem); }
+  .login-wrapper, [role="dialog"] { max-height: 100dvh; overflow-y: auto; }
+  .login-wrapper .login-container { margin-block: auto; flex-shrink: 0; }
+}
+@media screen and (max-width: 575.98px) {
+  .form-control, .form-select { font-size: 16px; }
+  .btn, .nav-link { min-height: 40px; }
+  .content-area .card-body, .modal-body, .modal-header, .modal-footer { padding: .875rem; }
+  .content-area .btn-group, .content-area .d-flex.gap-2 { flex-wrap: wrap; }
+  .content-area .input-group { min-width: 0; max-width: 100%; }
+  .brand-header { padding-inline: .5rem !important; }
+  .brand-header .fs-4 { font-size: 1rem !important; }
+  .brand-header .btn { padding-inline: .625rem !important; }
+  .login-wrapper { padding: .5rem !important; }
+  .login-wrapper .col-lg-7 { padding: 1rem !important; }
+  .login-wrapper .nav-link { white-space: normal; padding-inline: .35rem; }
+  .modal-footer > .btn { flex: 1 1 auto; }
+  .lodge-booking-platform img { max-width: 100%; }
+}
+@media print { .main-content { margin-left: 0 !important; } }
+.stat-card .card-body { flex-wrap: wrap; row-gap: .5rem; }
+.stat-card .flex-grow-1 { min-width: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 767.98px) {
+  .content-area .d-flex > div, .lodge-booking-platform .d-flex > div {
+    min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+  }
+  .content-area .badge, .lodge-booking-platform .badge {
+    white-space: normal; max-width: 100%; line-height: 1.25; overflow-wrap: anywhere;
+  }
+  .content-area .card-header { padding-inline: .875rem !important; }
+  .content-area .input-group input { min-width: 0; }
+  .content-area .stat-card .icon-box { flex-shrink: 0; }
+}

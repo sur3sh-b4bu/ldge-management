@@ -1,24 +1,19 @@
 {
-  "name": "lodge-room-management-server",
+  "name": "lodge-management-app",
   "version": "1.0.0",
-  "description": "Backend API for Lodge Room Management System",
-  "main": "server.js",
+  "description": "Lodge Management & Guest Online Booking System",
   "scripts": {
-    "start": "node server.js",
-    "seed": "node db/seed.js"
+    "start": "node server/server.js",
+    "render:build": "npm ci --prefix server && npm ci --prefix client --include=dev && npm run build --prefix client",
+    "render:start": "node server/server.js",
+    "dev": "cmd /c start-app.bat",
+    "server": "cd server && node server.js",
+    "client": "cd client && npm start"
   },
+  "main": "index.js",
+  "keywords": [],
+  "type": "commonjs",
   "dependencies": {
-    "better-sqlite3": "^11.0.0",
-    "cors": "^2.8.5",
-    "express": "^4.21.0",
-    "google-auth-library": "^11.4.1",
-    "morgan": "^1.10.0",
-    "mysql2": "^3.24.6",
-    "nodemailer": "^10.6.7",
-    "qrcode": "^1.5.4",
-    "uuid": "^10.0.0"
-  },
-  "allowScripts": {
-    "better-sqlite3@11.10.0": true
+    "nodemailer": "^10.6.7"
   }
 }

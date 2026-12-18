@@ -1,11 +1,16 @@
 const mysql = require('mysql2/promise');
 const { hashPassword, matchesPassword } = require('../utils/password');
 
+const envPath = require('node:path').join(__dirname, '../.env');
+if (require('node:fs').existsSync(envPath)) process.loadEnvFile(envPath);
+const database = process.env.DB_NAME || 'lodge_db';
+const ca = process.env.DB_SSL_CA?.replace(/\\n/g, '\n');
 const dbConfig = {
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || 'root',
   port: parseInt(process.env.DB_PORT || '3306'),
+  ...(ca || process.env.DB_SSL === 'true' ? {ssl: {rejectUnauthorized:true, ...(ca ? {ca} : {})}} : {}),
   waitForConnections: true,
   connectionLimit: 15,
   queueLimit: 0,
@@ -16,20 +21,17 @@ let pool = null;
 
 async function getPool() {
   if (!pool) {
-    // First ensure lodge_db exists
-    const rootConn = await mysql.createConnection({
-      host: dbConfig.host,
-      user: dbConfig.user,
-      password: dbConfig.password,
-      port: dbConfig.port
-    });
-    await rootConn.query('CREATE DATABASE IF NOT EXISTS lodge_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
-    await rootConn.end();
-
-    pool = mysql.createPool({
-      ...dbConfig,
-      database: 'lodge_db'
-    });
+    // Only bootstrap a local database. Managed services provision their own database.
+    if (!process.env.DB_NAME && ['localhost','127.0.0.1','::1'].includes(dbConfig.host)) {
+      const {host,user,password,port,ssl} = dbConfig;
+      const rootConn = await mysql.createConnection({host,user,password,port,ssl});
+      try {
+        await rootConn.query('CREATE DATABASE IF NOT EXISTS lodge_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
+      } finally {
+        await rootConn.end();
+      }
+    }
+    pool = mysql.createPool({...dbConfig, database});
 
     await initSchema();
     await seedInitialData();

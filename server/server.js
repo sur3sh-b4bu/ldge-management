@@ -29,8 +29,13 @@ app.use('/api/pricing', require('./routes/pricing'));
 app.use('/api/public', require('./routes/public-booking'));
 
 // Health check
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', database: 'MySQL 8.0 (localhost:3306)', timestamp: new Date().toISOString() });
+app.get('/api/health', async (req, res) => {
+  try {
+    await (await getPool()).query('SELECT 1');
+    res.json({status:'ok', database:'MySQL', timestamp:new Date().toISOString()});
+  } catch {
+    res.status(503).json({status:'unavailable'});
+  }
 });
 
 // Serve the built client and allow direct navigation to Angular routes.
@@ -53,10 +58,12 @@ app.use((err, req, res, next) => {
 });
 
 // Initialize MySQL pool and start server
-getPool().then(() => {
+getPool().then(async pool => {
+  const [[info]] = await pool.query('SELECT DATABASE() AS db');
+  console.log('Connected to MySQL:', process.env.DB_HOST || 'localhost', process.env.DB_PORT || 3306, info.db);
   app.listen(PORT, () => {
-    console.log(`LodgePro Enterprise API running on http://localhost:${PORT}`);
-    console.log(`Connected to MySQL: localhost:3306 / lodge_db`);
+    console.log(`LodgePro listening on port ${PORT}`);
+
   });
 }).catch(err => {
   console.error('Failed to initialize MySQL Database:', err);
